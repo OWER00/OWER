@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buyurtma qabul qilindi | OWER</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: #08060d;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+
+        .success-card {
+            width: 100%;
+            max-width: 440px;
+            padding: 35px 25px;
+            text-align: center;
+            background: #15101f;
+            border: 1px solid #7136b9;
+            border-radius: 20px;
+            box-shadow: 0 0 35px #7025a533;
+        }
+
+        .check {
+            font-size: 55px;
+            color: #a970ff;
+        }
+
+        h1 {
+            color: #c69aff;
+            font-size: 25px;
+        }
+
+        p {
+            color: #c8c0d4;
+            line-height: 1.7;
+        }
+
+        .order-id {
+            margin: 20px 0;
+            padding: 15px;
+            background: #241833;
+            border-radius: 12px;
+            font-size: 20px;
+            color: white;
+        }
+
+        a {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 13px 22px;
+            background: #873ce0;
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+        }
+
+        .payment-info {
+            margin-top: 22px;
+            padding: 18px;
+            background: #21162f;
+            border: 1px solid #7136b9;
+            border-radius: 14px;
+        }
+
+        .payment-info h2 {
+            color: #c69aff;
+            font-size: 18px;
+        }
+
+        .amount,
+        .card-number {
+            padding: 12px;
+            background: #100b18;
+            border-radius: 9px;
+            color: #d5adff;
+            font-size: 19px;
+            font-weight: bold;
+            overflow-wrap: anywhere;
+        }
+    </style>
+</head>
+
+<body>
+    <main class="success-card">
+        <div class="check">✓</div>
+
+        <h1>Buyurtma qabul qilindi!</h1>
+
+        <p>
+            Buyurtmangiz OWER tizimiga saqlandi.
+            Buyurtma holatini tekshirish uchun
+            buyurtma raqamingizni saqlab qo‘ying.
+        </p>
+
+        <div class="order-id">
+            Buyurtma № {{ order_id }}
+        </div>
+
+        <div class="payment-info">
+            <h2>💳 TO‘LOV MA’LUMOTLARI</h2>
+
+            <p>Tanlangan paket: <strong>{{ package }}</strong></p>
+            <p>To‘lov summasi:</p>
+            <div class="amount">
+                {{ "{:,.0f}".format(amount).replace(",", " ") }} so‘m
+            </div>
+
+            {% if card_number and card_owner %}
+            <p>Karta egasi: <strong>{{ card_owner }}</strong></p>
+            <p>Karta raqami:</p>
+            <div class="card-number">{{ card_number }}</div>
+            {% else %}
+            <p>To‘lov ma’lumotlari hozircha sozlanmagan.</p>
+            {% endif %}
+
+            <a href="https://t.me/ower_admin" target="_blank" rel="noopener noreferrer">
+                Chekni Telegramga yuborish ↗
+            </a>
+            <form action="{{ url_for('upload_receipt', token=payment_token) }}" method="POST"
+                enctype="multipart/form-data">
+
+                <label for="receipt">To‘lov chekini tanlang:</label>
+
+                <input type="file" id="receipt" name="receipt" accept="image/jpeg,image/png,image/webp" required>
+
+                <button type="submit">
+                    Chekni saytga yuborish
+                </button>
+            </form><a href="{{ url_for('free_fire_order_history') }}">
+                Barcha buyurtmalarim tarixi →
+            </a>
+        </div>
+
+        <p>
+            Bu hali to‘lov tasdiqlanganini yoki donat yuborilganini anglatmaydi.
+        </p>
+
+        <a href="/games">O‘yinlarga qaytish</a>
+    </main>
+</body>
+
+</html>

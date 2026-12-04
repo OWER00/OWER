@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OWER — Admin Panel</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 25px;
+            background: #080610;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        h1 {
+            color: #bd83ff;
+        }
+
+        .top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .logout {
+            padding: 10px 16px;
+            background: #873de0;
+            color: white;
+            border: 0;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .order {
+            margin-top: 16px;
+            padding: 18px;
+            background: #151020;
+            border: 1px solid #493466;
+            border-radius: 12px;
+        }
+
+        .order p {
+            color: #ccc;
+        }
+
+        select,
+        .update {
+            padding: 10px;
+            margin: 5px 5px 5px 0;
+            border-radius: 7px;
+        }
+
+        select {
+            background: #0c0913;
+            color: white;
+            border: 1px solid #6633a5;
+        }
+
+        .update {
+            background: #873de0;
+            color: white;
+            border: 0;
+            cursor: pointer;
+        }
+
+        .empty {
+            margin-top: 25px;
+            color: #aaa;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="top">
+            <h1>OWER ADMIN PANEL</h1>
+
+            <form action="/admin/logout" method="POST">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                <button class="logout" type="submit">Chiqish</button>
+            </form>
+        </div>
+
+        <h2>Free Fire buyurtmalari</h2>
+
+        {% if orders %}
+        {% for order in orders %}
+        <div class="order">
+            <h3>Buyurtma #{{ order.id }}</h3>
+            <p>Player ID: {{ order.player_id }}</p>
+            <p>Paket: {{ order.package }}</p>
+            <p>Holati: {{ order.status }}</p>
+            <p>
+                Chek:
+                {% if order.receipt_filename %}
+                <a href="/admin/order/{{ order.id }}/receipt" target="_blank" rel="noopener noreferrer">
+                    Chekni ko‘rish
+                </a>
+                {% else %}
+                <span>Hali yuborilmagan</span>
+                {% endif %}
+            </p>
+
+            <p>
+                To‘lov:
+                {% if order.payment_verified %}
+                Tasdiqlangan
+                {% else %}
+                Tekshirilmagan
+                {% endif %}
+            </p>
+
+            {% if order.receipt_filename and not order.payment_verified %}
+            <form action="/admin/order/{{ order.id }}/verify-payment" method="POST">
+
+                <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+
+                <button class="update" type="submit">
+                    To‘lovni tasdiqlash
+                </button>
+            </form>
+            {% endif %}
+
+            <p>Sana: {{ order.created_at }}</p>
+
+            <form action="/admin/order/{{ order.id }}/status" method="POST">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+
+                <select name="status">
+                    <option value="Yangi">Yangi</option>
+                    <option value="To‘lov kutilmoqda">To‘lov kutilmoqda</option>
+                    <option value="Bajarildi">Bajarildi</option>
+                </select>
+
+                <button class="update" type="submit">
+                    Holatni yangilash
+                </button>
+            </form>
+        </div>
+        {% endfor %}
+        {% else %}
+        <p class="empty">Hozircha buyurtmalar mavjud emas.</p>
+        {% endif %}
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,135 @@
+﻿<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="refresh" content="10">
+    <title>Buyurtma holati | OWER</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            padding: 25px 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #08060d;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+
+        .card {
+            width: 100%;
+            max-width: 460px;
+            padding: 28px;
+            background: #15101f;
+            border: 1px solid #7136b9;
+            border-radius: 18px;
+            box-shadow: 0 0 30px #7025a533;
+        }
+
+        h1 {
+            color: #c69aff;
+            text-align: center;
+        }
+
+        .info {
+            color: #ccc;
+            line-height: 1.8;
+        }
+
+        .status {
+            padding: 14px;
+            margin: 20px 0;
+            text-align: center;
+            background: #241833;
+            border-radius: 10px;
+            color: #d5adff;
+            font-weight: bold;
+        }
+
+        .step {
+            padding: 12px;
+            margin: 9px 0;
+            background: #21182d;
+            border-radius: 9px;
+            color: #aaa;
+        }
+
+        .done {
+            color: #9be6b0;
+        }
+
+        .current {
+            color: #d5adff;
+            border: 1px solid #7136b9;
+        }
+
+        a {
+            display: block;
+            margin-top: 22px;
+            padding: 13px;
+            text-align: center;
+            background: #873ce0;
+            color: white;
+            text-decoration: none;
+            border-radius: 9px;
+        }
+
+        .refresh {
+            text-align: center;
+            color: #888;
+            font-size: 12px;
+        }
+    </style>
+</head>
+
+<body>
+    <main class="card">
+        <h1>OWER | BUYURTMA</h1>
+
+        <div class="status">
+            Buyurtma №{{ order.id }}<br>
+            {{ order.status }}
+        </div>
+
+        <p class="info">Paket: <strong>{{ order.package }}</strong></p>
+
+        <div class="step done">✓ Buyurtma qabul qilindi</div>
+
+        <div class="step {% if order.receipt_filename %}done{% else %}current{% endif %}">
+            {% if order.receipt_filename %}✓{% else %}○{% endif %}
+            Chek yuborildi
+        </div>
+
+        <div class="step {% if order.payment_verified %}done{% else %}current{% endif %}">
+            {% if order.payment_verified %}✓{% else %}○{% endif %}
+            To‘lov tekshiruvi
+        </div>
+
+        <div class="step {% if order.status == 'Bajarildi' %}done{% else %}current{% endif %}">
+            {% if order.status == 'Bajarildi' %}✓{% else %}○{% endif %}
+            Donat bajarildi
+        </div>
+
+        {% if order.payment_verified %}
+        <p class="status">To‘lov tasdiqlandi!</p>
+        {% elif order.receipt_filename %}
+        <p class="status">To‘lov tekshirilmoqda...</p>
+        {% else %}
+        <p class="status">Chek yuborishingiz kutilmoqda.</p>
+        {% endif %}
+
+        <p class="refresh">Sahifa har 10 soniyada yangilanadi.</p>
+
+        <a href="/games/free-fire">Free Fire do‘koniga qaytish</a>
+    </main>
+</body>
+
+</html>

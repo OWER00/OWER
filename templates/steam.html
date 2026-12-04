@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OWER | Steam Wallet</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        body {
+            background: #0b0712;
+            color: white;
+            font-family: Arial, sans-serif;
+            margin: 0;
+        }
+
+        .steam-page {
+            min-height: 100vh;
+            padding: 30px 20px;
+            background:
+                radial-gradient(circle at top, #25113d, transparent 55%),
+                #0b0712;
+        }
+
+        .steam-container {
+            max-width: 900px;
+            margin: auto;
+        }
+
+        .steam-back {
+            color: #c7a5ff;
+            text-decoration: none;
+        }
+
+        .steam-hero {
+            text-align: center;
+            padding: 70px 20px 40px;
+        }
+
+        .steam-hero h1 {
+            font-size: clamp(35px, 7vw, 65px);
+            margin-bottom: 15px;
+        }
+
+        .steam-hero span {
+            color: #a970ff;
+        }
+
+        .steam-hero p {
+            color: #aaa;
+            font-size: 17px;
+        }
+
+        .steam-card {
+            max-width: 550px;
+            margin: auto;
+            padding: 30px;
+            background: #171020;
+            border: 1px solid #60349b;
+            border-radius: 20px;
+            box-shadow: 0 0 30px #7228b322;
+        }
+
+        .steam-card h2 {
+            text-align: center;
+            margin-top: 0;
+        }
+
+        .steam-amounts {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        .steam-amount {
+            padding: 20px;
+            background: #21152e;
+            border: 1px solid #49305f;
+            border-radius: 12px;
+            text-align: center;
+            color: white;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .steam-amount:hover {
+            border-color: #b477ff;
+            box-shadow: 0 0 15px #9b51ff44;
+        }
+
+        .steam-amount strong {
+            display: block;
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+
+        .steam-info {
+            margin-top: 25px;
+            text-align: center;
+            color: #aaa;
+            line-height: 1.7;
+        }
+
+        @media (max-width: 500px) {
+            .steam-card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="steam-page">
+        <div class="steam-container">
+
+            <a href="/games" class="steam-back">← OWER GAMES</a>
+
+            <section class="steam-hero">
+                <h1>STEAM <span>WALLET</span></h1>
+                <p>Steam balansini USD orqali to‘ldirish</p>
+            </section>
+
+            <section class="steam-card">
+                <h2>USD TOP-UP</h2>
+
+                <div class="steam-amounts">
+                    <button class="steam-amount">
+                        <strong>$5</strong>
+                        <span>Steam Wallet</span>
+                    </button>
+
+                    <button class="steam-amount">
+                        <strong>$10</strong>
+                        <span>Steam Wallet</span>
+                    </button>
+
+                    <button class="steam-amount">
+                        <strong>$20</strong>
+                        <span>Steam Wallet</span>
+                    </button>
+
+                    <button class="steam-amount">
+                        <strong>$50</strong>
+                        <span>Steam Wallet</span>
+                    </button>
+                </div>
+
+                <p class="steam-info">
+                    Kerakli miqdorni tanlang. Buyurtma berish tizimi
+                    keyingi bosqichda qo‘shiladi.
+                </p>
+            </section>
+
+        </div>
+    </div>
+
+</body>
+
+</html>

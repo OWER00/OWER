@@ -255,6 +255,60 @@
                 letter-spacing: -1px;
             }
         }
+
+        .steam-service-card {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 25px;
+            margin: 35px 0;
+            padding: 35px;
+            background:
+                radial-gradient(circle at 85% 50%, #56318a66, transparent 40%),
+                linear-gradient(120deg, #171020, #241438);
+            border: 1px solid #7043a5;
+            border-radius: 20px;
+            box-shadow: 0 0 25px #8b45d522;
+            overflow: hidden;
+        }
+
+        .steam-service-info small {
+            color: #b58aff;
+            letter-spacing: 2px;
+        }
+
+        .steam-service-info h2 {
+            font-size: 32px;
+            margin: 12px 0;
+            color: white;
+        }
+
+        .steam-service-info p {
+            color: #c2b8d0;
+            margin-bottom: 25px;
+        }
+
+        .steam-service-icon {
+            font-size: 42px;
+            font-weight: 900;
+            color: #c7a5ff;
+            text-shadow: 0 0 25px #a45aff;
+            border: 2px solid #8050b8;
+            padding: 25px;
+            border-radius: 18px;
+        }
+
+        @media (max-width: 600px) {
+            .steam-service-card {
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 24px;
+            }
+
+            .steam-service-icon {
+                font-size: 30px;
+            }
+        }
     </style>
 </head>
 
@@ -299,7 +353,7 @@
             </div>
 
             <div class="games-grid" id="gamesGrid">
-                <article class="games-card" data-name="blood strike" data-genre="shooter">
+                <article class="games-card" data-name="blood strike" data-genre="shooter" data-platform="mobile">
                     <a href="/games/blood-strike" class="game-card-link">
                         <img class="game-cover"
                             src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3199170/library_600x900.jpg"
@@ -317,17 +371,24 @@
                 </article>
 
 
-                <article class="games-card" data-name="free fire" data-genre="shooter">
-                    <img class="game-cover free-fire-cover"
-                        src="https://cdn.wildflamestudio.com/common/web_event/official2.ff.garena.all/202210/82fe305f7dbb9f25e68996f8f719e576.jpg"
-                        alt="Free Fire o‘yini muqovasi" loading="lazy">
-                    <small>MOBILE · BATTLE ROYALE</small>
-                    <h3>Free Fire</h3>
-                    <p>Omon qolish va jamoaviy janglar.</p>
-                    <span class="game-tag">Gaming</span>
+                <article class="games-card" data-name="free fire" data-genre="shooter" data-platform="mobile">
+                    <a href="/games/free-fire" class="game-card-link">
+                        <img class="game-cover free-fire-cover"
+                            src="https://cdn.wildflamestudio.com/common/web_event/official2.ff.garena.all/202210/82fe305f7dbb9f25e68996f8f719e576.jpg"
+                            alt="Free Fire o‘yini muqovasi" loading="lazy">
+
+                        <small>MOBILE · BATTLE ROYALE</small>
+                        <h3>Free Fire</h3>
+                        <p>Omon qolish va jamoaviy janglar.</p>
+                        <span class="game-tag">DONATE AVAILABLE</span>
+                    </a>
+
+                    <a href="/games/free-fire" class="game-open-button">
+                        Donat qilish <span>→</span>
+                    </a>
                 </article>
 
-                <article class="games-card" data-name="roblox" data-genre="adventure">
+                <article class="games-card" data-name="roblox" data-genre="adventure" data-platform="mobile">
                     <img class="game-cover"
                         src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Roblox_%282025%29_%28App_Icon%29.svg"
                         alt="Roblox mobil ilovasi belgisi" loading="lazy">
@@ -515,9 +576,53 @@
                     <h3>Need for Speed Heat</h3>
                     <p>Ko‘cha poygalari va avtomobillarni sozlash.</p><span class="game-tag">Racing</span>
                 </article>
+                <article class="games-card" data-name="pubg mobile" data-genre="shooter" data-platform="mobile">
+                    <div class="game-symbol">🎯</div>
+                    <small>MOBILE · BATTLE ROYALE</small>
+                    <h3>PUBG Mobile</h3>
+                    <p>Jamoaviy janglar va omon qolish uchun kurash.</p>
+                    <span class="game-tag">BATTLE ROYALE</span>
+                </article>
+
+                <article class="games-card" data-name="call of duty mobile" data-genre="shooter" data-platform="mobile">
+                    <div class="game-symbol">🎮</div>
+                    <small>MOBILE · FPS</small>
+                    <h3>Call of Duty: Mobile</h3>
+                    <p>Tezkor FPS janglari va turli o‘yin rejimlari.</p>
+                    <span class="game-tag">FPS</span>
+                </article>
+
+                <article class="games-card" data-name="mobile legends" data-genre="action" data-platform="mobile">
+                    <div class="game-symbol">⚔️</div>
+                    <small>MOBILE · MOBA</small>
+                    <h3>Mobile Legends</h3>
+                    <p>5 ga 5 jamoaviy strategik janglar.</p>
+                    <span class="game-tag">MOBA</span>
+                </article>
+
+                <article class="games-card" data-name="standoff 2" data-genre="shooter" data-platform="mobile">
+                    <div class="game-symbol">🔫</div>
+                    <small>MOBILE · FPS</small>
+                    <h3>Standoff 2</h3>
+                    <p>Raqobatbardosh FPS va jamoaviy janglar.</p>
+                    <span class="game-tag">FPS</span>
+                </article>
+
             </div>
 
             <p class="no-games" id="noGames">Bu qidiruvga mos o‘yin topilmadi.</p>
+
+            <section class="steam-service-card">
+                <div class="steam-service-info">
+                    <small>OWER GAMING SERVICE</small>
+                    <h2>STEAM WALLET</h2>
+                    <p>Steam balansingizni USD orqali to‘ldiring.</p>
+                    <a href="/games/steam" class="game-open-button">
+                        Batafsil ko‘rish →
+                    </a>
+                </div>
+                <div class="steam-service-icon">STEAM</div>
+            </section>
 
             <section class="games-extra">
                 <article id="reviews">
@@ -541,24 +646,75 @@
     <script>
         const gameSearch = document.getElementById("gameSearch");
         const gameFilter = document.getElementById("gameFilter");
-        const gameCards = document.querySelectorAll(".games-card");
+        const gamesGrid = document.getElementById("gamesGrid");
         const noGames = document.getElementById("noGames");
 
+        const allCards = Array.from(
+            document.querySelectorAll(".games-card")
+        );
+
+        // Mobil o‘yinlar va PC o‘yinlarni ajratamiz
+        const mobileCards = allCards.filter(
+            card => card.dataset.platform === "mobile"
+        );
+
+        const pcCards = allCards.filter(
+            card => card.dataset.platform !== "mobile"
+        );
+
+        // Bo‘lim sarlavhalari
+        gamesGrid.insertAdjacentHTML(
+            "beforebegin",
+            '<h2 class="catalog-heading">📱 MOBILE GAMES</h2>'
+        );
+
+        const pcHeading = document.createElement("h2");
+        pcHeading.className = "catalog-heading";
+        pcHeading.textContent = "🖥️ PC GAMES";
+
+        const pcGrid = document.createElement("div");
+        pcGrid.className = "games-grid";
+        pcGrid.id = "pcGamesGrid";
+
+        // Kartalarni tegishli bo‘limlarga joylaymiz
+        mobileCards.forEach(card => gamesGrid.appendChild(card));
+        pcCards.forEach(card => pcGrid.appendChild(card));
+
+        gamesGrid.insertAdjacentElement("afterend", pcHeading);
+        pcHeading.insertAdjacentElement("afterend", pcGrid);
+
+        // Qidiruv va janr filtri
         function filterGames() {
             const query = gameSearch.value.toLowerCase().trim();
             const genre = gameFilter.value;
             let visible = 0;
 
-            gameCards.forEach(card => {
-                const name = card.dataset.name;
+            allCards.forEach(card => {
+                const name = card.dataset.name.toLowerCase();
                 const category = card.dataset.genre;
+
                 const matchesName = name.includes(query);
                 const matchesGenre = genre === "all" || category === genre;
+
                 const show = matchesName && matchesGenre;
 
                 card.style.display = show ? "" : "none";
+
                 if (show) visible++;
             });
+
+            gamesGrid.style.display = mobileCards.some(
+                card => card.style.display !== "none"
+            ) ? "grid" : "none";
+
+            pcGrid.style.display = pcCards.some(
+                card => card.style.display !== "none"
+            ) ? "grid" : "none";
+
+            document.querySelectorAll(".catalog-heading")[0].style.display =
+                gamesGrid.style.display;
+
+            pcHeading.style.display = pcGrid.style.display;
 
             noGames.style.display = visible ? "none" : "block";
         }

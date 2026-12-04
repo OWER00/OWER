@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buyurtmalar tarixi | OWER</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 25px 15px;
+            min-height: 100vh;
+            background: #08060d;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            color: #c69aff;
+            text-align: center;
+        }
+
+        .subtitle {
+            color: #aaa0b8;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .order {
+            background: #15101f;
+            border: 1px solid #7136b9;
+            border-radius: 14px;
+            padding: 20px;
+            margin-bottom: 16px;
+        }
+
+        .order h2 {
+            color: #c69aff;
+            font-size: 19px;
+            margin-top: 0;
+        }
+
+        .order p {
+            color: #ddd3e8;
+            line-height: 1.6;
+            overflow-wrap: anywhere;
+        }
+
+        .status {
+            color: #c69aff;
+            font-weight: bold;
+        }
+
+        .empty {
+            text-align: center;
+            color: #aaa0b8;
+            padding: 30px;
+            background: #15101f;
+            border-radius: 14px;
+        }
+
+        a {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 13px 20px;
+            background: #873ce0;
+            color: white;
+            text-decoration: none;
+            border-radius: 9px;
+        }
+
+        .back {
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+    <main class="container">
+        <h1>Buyurtmalar tarixi</h1>
+        <p class="subtitle">OWER | Free Fire Shop</p>
+
+        {% if orders %}
+        {% for order in orders %}
+        <section class="order">
+            <h2>Buyurtma #{{ order.id }}</h2>
+
+            <p>O‘yinchi ID: {{ order.player_id }}</p>
+            <p>Paket: {{ order.package }}</p>
+            <p>Holati:
+                <span class="status">{{ order.status }}</span>
+            </p>
+            <p>
+                To‘lov:
+                {{ "Tasdiqlangan" if order.payment_verified else "Tasdiqlanmagan" }}
+            </p>
+            <p>
+                Sana:
+                {{ order.created_at.strftime("%d.%m.%Y %H:%M") }}
+            </p>
+
+            <a href="{{ url_for(
+                                            'free_fire_history_order_status',
+                                            order_id=order.id
+                                        ) }}">
+                Holatini kuzatish →
+            </a>
+
+        </section>
+        {% endfor %}
+        {% else %}
+        <div class="empty">
+            Hozircha buyurtmalaringiz mavjud emas.
+        </div>
+        {% endif %}
+
+        <div class="back">
+            <a href="{{ url_for('free_fire') }}">
+                Free Fire do‘koniga qaytish
+            </a>
+        </div>
+    </main>
+</body>
+
+</html>

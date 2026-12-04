@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OWER | Free Fire Shop</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #0b0712;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+
+        .shop {
+            min-height: 100vh;
+            padding: 25px 18px 60px;
+            background:
+                radial-gradient(circle at top, #35134e, transparent 45%),
+                #0b0712;
+        }
+
+        .container {
+            max-width: 1050px;
+            margin: auto;
+        }
+
+        .back {
+            color: #c7a5ff;
+            text-decoration: none;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 55px 10px 40px;
+        }
+
+        .hero small {
+            color: #c18cff;
+            letter-spacing: 4px;
+        }
+
+        .hero h1 {
+            font-size: clamp(38px, 7vw, 65px);
+            margin: 15px 0;
+            text-shadow: 0 0 25px #8d35d8;
+        }
+
+        .hero p {
+            color: #b9afc5;
+        }
+
+        .shop-section {
+            margin: 35px 0;
+        }
+
+        .section-title {
+            font-size: 24px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid #553477;
+            margin-bottom: 20px;
+        }
+
+        .packages {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+        }
+
+        .package {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 20px;
+            background: linear-gradient(120deg, #21142f, #171020);
+            border: 1px solid #49305f;
+            border-radius: 13px;
+            transition: .2s;
+        }
+
+        .package:hover {
+            border-color: #b477ff;
+            box-shadow: 0 0 17px #9b51ff33;
+            transform: translateY(-2px);
+        }
+
+        .package-name {
+            font-weight: bold;
+        }
+
+        .package-price {
+            color: #d1a5ff;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .note {
+            text-align: center;
+            color: #968aa5;
+            margin-top: 35px;
+            line-height: 1.7;
+        }
+
+        @media(max-width: 550px) {
+            .packages {
+                grid-template-columns: 1fr;
+            }
+
+            .package {
+                padding: 17px;
+            }
+        }
+
+        .order-section {
+            max-width: 720px;
+            margin: 45px auto;
+            padding: 28px;
+            background: linear-gradient(145deg, #1c1229, #110c19);
+            border: 1px solid #59377c;
+            border-radius: 18px;
+            box-shadow: 0 0 25px #8d35d822;
+        }
+
+        .order-form {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .order-form label {
+            color: #d9c5f3;
+            font-weight: bold;
+            margin-top: 8px;
+        }
+
+        .order-form input,
+        .order-form select {
+            width: 100%;
+            padding: 15px;
+            background: #0d0914;
+            color: white;
+            border: 1px solid #553477;
+            border-radius: 10px;
+            font-size: 15px;
+            outline: none;
+        }
+
+        .order-form input:focus,
+        .order-form select:focus {
+            border-color: #b477ff;
+            box-shadow: 0 0 12px #9b51ff44;
+        }
+
+        .order-button {
+            margin-top: 12px;
+            padding: 16px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(100deg, #7835bd, #a34ce8);
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .order-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 20px #a34ce866;
+        }
+
+        @media (max-width: 600px) {
+            .order-section {
+                padding: 20px 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="shop">
+        <div class="container">
+
+            <a href="/games" class="back">← OWER GAMES</a>
+
+            <header class="hero">
+                <small>OWER GAMING SERVICE</small>
+                <h1>FREE FIRE SHOP</h1>
+                <p>Almazlar, voucherlar va Level Up Pass</p>
+            </header>
+
+            <section class="shop-section">
+                <h2 class="section-title">💎 ALMAZLAR</h2>
+                <div class="packages">
+                    <div class="package">
+                        <span class="package-name">100 almaz</span>
+                        <span class="package-price">12 000 so‘m</span>
+                    </div>
+                    <div class="package">
+                        <span class="package-name">300 almaz</span>
+                        <span class="package-price">35 000 so‘m</span>
+                    </div>
+                    <div class="package">
+                        <span class="package-name">500 almaz</span>
+                        <span class="package-price">55 000 so‘m</span>
+                    </div>
+                    <div class="package">
+                        <span class="package-name">1110 almaz</span>
+                        <span class="package-price">110 000 so‘m</span>
+                    </div>
+                </div>
+            </section>
+
+            <section class="shop-section">
+                <h2 class="section-title">🎟️ HAFTALIK VA OYLIK</h2>
+                <div class="packages">
+                    <div class="package">
+                        <span class="package-name">Haftalik Lite (90 almaz)</span>
+                        <span class="package-price">6 000 so‘m</span>
+                    </div>
+                    <div class="package">
+                        <span class="package-name">Haftalik (450 almaz)</span>
+                        <span class="package-price">22 000 so‘m</span>
+                    </div>
+                    <div class="package">
+                        <span class="package-name">Oylik (2600 almaz)</span>
+                        <span class="package-price">80 000 so‘m</span>
+                    </div>
+                </div>
+            </section>
+
+            <section class="shop-section">
+                <h2 class="section-title">👑 LEVEL UP PASS</h2>
+                <div class="packages">
+                    <div class="package">
+                        <span class="package-name">6 Level Up Pass</span>
+                        <span class="package-price">7 000 so‘m</span>
+                    </div>
+                    <div class="package">
+                        <span class="package-name">10 Level Up Pass</span>
+                        <span class="package-price">7 000 so‘m</span>
+                    </div>
+                    <div class="package">
+                        <span class="package-name">15 Level Up Pass</span>
+                        <span class="package-price">7 000 so‘m</span>
+                    </div>
+                    <div class="package">
+                        <span class="package-name">20 Level Up Pass</span>
+                        <span class="package-price">7 000 so‘m</span>
+                    </div>
+                    <div class="package">
+                        <span class="package-name">25 Level Up Pass</span>
+                        <span class="package-price">7 000 so‘m</span>
+                    </div>
+                    <div class="package">
+                        <span class="package-name">30 Level Up Pass</span>
+                        <span class="package-price">12 000 so‘m</span>
+                    </div>
+                </div>
+            </section>
+
+            <section class="shop-section order-section">
+                <h2 class="section-title">🛒 BUYURTMA BERISH</h2>
+
+                <form action="/games/free-fire/order" method="POST" class="order-form">
+                    <label for="player_id">Free Fire ID raqamingiz</label>
+                    <input type="text" id="player_id" name="player_id" placeholder="Masalan: 123456789" required>
+
+                    <label for="package">Donat paketini tanlang</label>
+                    <select id="package" name="package" required>
+                        <option value="">Paketni tanlang</option>
+                        <option value="100 almaz - 12 000 so‘m">100 almaz — 12 000 so‘m</option>
+                        <option value="300 almaz - 35 000 so‘m">300 almaz — 35 000 so‘m</option>
+                        <option value="500 almaz - 55 000 so‘m">500 almaz — 55 000 so‘m</option>
+                        <option value="1110 almaz - 110 000 so‘m">1110 almaz — 110 000 so‘m</option>
+                        <option value="Weekly Lite - 6 000 so‘m">Weekly Lite — 6 000 so‘m</option>
+                        <option value="Weekly - 22 000 so‘m">Weekly — 22 000 so‘m</option>
+                        <option value="Monthly - 80 000 so‘m">Monthly — 80 000 so‘m</option>
+                        <option value="Level Up Pass 6 - 7 000 so‘m">Level Up Pass 6 — 7 000 so‘m</option>
+                        <option value="Level Up Pass 10 - 7 000 so‘m">Level Up Pass 10 — 7 000 so‘m</option>
+                        <option value="Level Up Pass 15 - 7 000 so‘m">Level Up Pass 15 — 7 000 so‘m</option>
+                        <option value="Level Up Pass 20 - 7 000 so‘m">Level Up Pass 20 — 7 000 so‘m</option>
+                        <option value="Level Up Pass 25 - 7 000 so‘m">Level Up Pass 25 — 7 000 so‘m</option>
+                        <option value="Level Up Pass 30 - 12 000 so‘m">Level Up Pass 30 — 12 000 so‘m</option>
+                    </select>
+
+                    <button type="submit" class="order-button">
+                        Buyurtma yuborish →
+                    </button>
+                </form>
+            </section>
+
+            <p class="note">OWER FREE FIRE SHOP</p>
+
+        </div>
+    </div>
+</body>
+
+</html>

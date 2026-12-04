@@ -1,0 +1,24 @@
+# Maxfiy sozlamalar
+.env
+.env.*
+
+# Python vaqtinchalik fayllari
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Mahalliy ma'lumotlar bazasi
+*.db
+*.sqlite
+*.sqlite3
+
+# Mijozlarning to'lov cheklari
+private_uploads/
+
+# Zaxira fayllari
+*-backup.*
+*.bak
+
+# Virtual muhit
+venv/
+.venv/
