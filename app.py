@@ -5,6 +5,7 @@ from dotenv import load_dotenv
 
 load_dotenv()
 import os
+import time
 import hmac
 import hashlib
 from werkzeug.utils import secure_filename
@@ -440,7 +441,10 @@ def admin_login():
 
         if admin_hash and check_password_hash(admin_hash, password):
             session.clear()
+            session.permanent = False
             session["is_admin"] = True
+            session["admin_last_activity"] = time.time()
+            session["admin_login_time"] = time.time()
             session["csrf_token"] = secrets.token_urlsafe(32)
             return redirect("/admin")
         else:
@@ -459,6 +463,20 @@ def admin_required(function):
     def wrapper(*args, **kwargs):
         if not session.get("is_admin"):
             return redirect("/admin/login")
+
+        now = time.time()
+        last_activity = session.get("admin_last_activity")
+        login_time = session.get("admin_login_time")
+
+        if not last_activity or now - last_activity > 180:
+            session.clear()
+            return redirect("/admin/login")
+
+        if not login_time or now - login_time > 600:
+            session.clear()
+            return redirect("/admin/login")
+
+        session["admin_last_activity"] = now
         return function(*args, **kwargs)
     return wrapper
 
